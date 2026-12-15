@@ -9,6 +9,14 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `8080` | HTTP port the service listens on. |
 | `LOG_LEVEL` | `INFO` | Logging level. One of `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
+## Database
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | _(none, required)_ | Postgres DSN, e.g. `postgresql://<host>:5432/<db>`; supply credentials through the deployment's secret mechanism, not in the URL committed to git. Without it every task request answers 503 and `/ready` answers 503. |
+
+Fixed timeouts (not configurable): connect 3 s, statement 3 s, wait for a pooled connection 3 s, readiness check 1 s.
+
 ## Observability
 
 | Variable | Default | Description |

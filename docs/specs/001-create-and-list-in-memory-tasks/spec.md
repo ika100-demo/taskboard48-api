@@ -23,10 +23,10 @@ As a client of the Task API, I want to list all recorded tasks, so that I can sh
 - **AC-001.1** Given the service is running, when a caller sends `POST /tasks` with JSON `{"title": "Buy milk", "due_date": "2027-01-31"}`, then the response is 201 with JSON containing a non-empty string `id`, `"title": "Buy milk"` and `"due_date": "2027-01-31"`. (smoke)
 - **AC-001.2** Given the service is running, when a caller sends `POST /tasks` with only `{"title": "Call Bob"}` (or with `"due_date": null`), then the response is 201 and the returned task has `"due_date": null`.
 - **AC-001.3** Given tasks were created, when a caller sends `GET /tasks`, then the response is 200 with a JSON array holding every created task, each with `id`, `title` and `due_date` exactly as returned on creation, in the order they were created (oldest first), and no two tasks share an `id`. (smoke)
-- **AC-001.4** Given no task has been created since the service started, when a caller sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
+- ~~**AC-001.4**~~ superseded by AC-002.2 on 2026-12-15: Given no task has been created since the service started, when a caller sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
 - **AC-001.5** Given the service is running, when a caller sends `POST /tasks` with the `title` missing, not a string, empty or only whitespace after trimming, or longer than 200 characters after trimming, then the response is 422 naming the `title` field, and a following `GET /tasks` does not contain a new task.
 - **AC-001.6** Given the service is running, when a caller sends `POST /tasks` with a `due_date` that is not a calendar date in `YYYY-MM-DD` form (for example `"31.01.2027"`, `"2027-02-30"` or `"2027-01-31T10:00:00"`), then the response is 422 naming the `due_date` field, and a following `GET /tasks` does not contain a new task.
-- **AC-001.7** Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`.
+- ~~**AC-001.7**~~ superseded by AC-002.1 on 2026-12-15: Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`.
 
 ## Non-goals
 
@@ -66,3 +66,5 @@ As a client of the Task API, I want to list all recorded tasks, so that I can sh
 - 2026-12-15 approved
 - 2026-12-15 building
 - 2026-12-15 done
+- 2026-12-15 AC-001.7 superseded by AC-002.1
+- 2026-12-15 AC-001.4 superseded by AC-002.2
