@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from typing import Any
 
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from scripts.contract_pytest import Send
 from taskboard48_api.main import app
 from taskboard48_api.tasks.api import get_task_store
 from taskboard48_api.tasks.postgres import PostgresTaskStore
@@ -42,6 +44,22 @@ def postgres_url() -> Iterator[str]:
         yield container.get_connection_url()
     finally:
         container.stop()
+
+
+@pytest.fixture()
+def contract_send(pg_store: PostgresTaskStore) -> Send:
+    """Post through the app with a clean Postgres store (pg_store sets the override)."""
+    test_client = TestClient(app)
+
+    def send(endpoint: str, body: dict[str, Any]) -> tuple[int, Any]:
+        method, path = endpoint.split(" ", 1)
+        response = test_client.request(method, path, json=body)
+        try:
+            return response.status_code, response.json()
+        except ValueError:
+            return response.status_code, response.text
+
+    return send
 
 
 @pytest.fixture()
