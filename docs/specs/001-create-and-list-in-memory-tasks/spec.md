@@ -1,7 +1,7 @@
 ---
 spec_id: 001-create-and-list-in-memory-tasks
 title: Create and list in-memory tasks
-status: draft
+status: approved
 priority: P1
 shape: service-python
 ---
@@ -63,3 +63,4 @@ As a client of the Task API, I want to list all recorded tasks, so that I can sh
 - 2026-12-15 created
 - 2026-12-15 priority P1 proposed: P1: normal bug or feature
 - 2026-12-15 amended: authentication question answered (no authentication), recorded as A8 and in Non-goals
+- 2026-12-15 approved
