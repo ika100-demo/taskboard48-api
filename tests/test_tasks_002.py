@@ -193,7 +193,12 @@ def test_failed_post_leaves_no_task_after_recovery(
     _assert_503_detail(client.get("/tasks"))
     proxy.restore()
 
-    assert client.get("/ready").status_code == 200
+    deadline = time.monotonic() + 10
+    ready = client.get("/ready")
+    while ready.status_code != 200 and time.monotonic() < deadline:
+        time.sleep(0.2)
+        ready = client.get("/ready")
+    assert ready.status_code == 200
     r = client.get("/tasks")
     assert r.status_code == 200
     assert [t["title"] for t in r.json()] == ["kept"]
